@@ -1,0 +1,11 @@
+project: savantenvs/panda3d
+target: flac
+cmds:
+  - cmd: /mayhem/fuzz_flac
+    libfuzzer: true
+    # Largest seed is 29310 bytes; Mayhem's 8192-byte default would truncate it.
+    max_length: 65536
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/flac/testsuite

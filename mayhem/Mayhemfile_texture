@@ -1,0 +1,9 @@
+project: savantenvs/panda3d
+target: texture
+cmds:
+  - cmd: /mayhem/fuzz_texture
+    libfuzzer: true
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/texture/testsuite

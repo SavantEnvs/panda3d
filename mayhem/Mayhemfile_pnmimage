@@ -1,0 +1,11 @@
+project: savantenvs/panda3d
+target: pnmimage
+cmds:
+  - cmd: /mayhem/fuzz_pnmimage
+    libfuzzer: true
+    # Largest seed is 16705 bytes; Mayhem's 8192-byte default would truncate it.
+    max_length: 65536
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/pnmimage/testsuite

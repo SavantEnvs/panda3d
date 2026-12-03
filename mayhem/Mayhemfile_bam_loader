@@ -1,0 +1,11 @@
+project: savantenvs/panda3d
+target: bam-loader
+cmds:
+  - cmd: /mayhem/fuzz_bam_loader
+    libfuzzer: true
+    # Largest seed is 13600 bytes; Mayhem's 8192-byte default would truncate it.
+    max_length: 65536
+    timeout: 5
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bam-loader/testsuite
